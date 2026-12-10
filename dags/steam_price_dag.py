@@ -24,7 +24,12 @@ def extract_task():
 def transform_task():
     games, snapshots = [], []
     today = date.today()
+    seen = set()  # <-- добавляем множество для отслеживания уникальных ID
     for appid in APP_IDS:
+        if appid in seen:
+            continue  # <-- пропускаем, если уже обработали
+        seen.add(appid)
+        
         path = RAW_DIR / f"{appid}_{today.isoformat()}.json"
         if path.exists():
             raw = json.loads(path.read_text(encoding="utf-8"))
